@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Superblock Research Engine — Tau layer out.
 
-Run: python research_tool.py <geometry|sparc|desi|cms|casimir|bounce|corpus|neutron>
+Run: python research_tool.py <geometry|sparc|desi|cms|casimir|bounce|corpus|neutron|gw_echo>
 """
 
 from __future__ import annotations
@@ -11,6 +11,7 @@ import json
 import sys
 
 from sb_engine import bounce, casimir, cms, corpus, desi, geometry, neutron, sparc
+from sb_engine import gw_echo
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -38,6 +39,11 @@ def main(argv: list[str] | None = None) -> int:
     p_ca.add_argument("--amp", type=float, default=0.04)
     p_ca.add_argument("--phase", type=float, default=0.0)
 
+    p_gw = sub.add_parser("gw_echo")
+    p_gw.add_argument("--mu", type=float, default=0.4)
+    p_gw.add_argument("--offset_frac", type=float, default=0.05)
+    p_gw.add_argument("--snr", type=float, default=20.0)
+
     args = parser.parse_args(argv)
     if args.cmd == "geometry":
         payload = geometry.snapshot()
@@ -61,6 +67,10 @@ def main(argv: list[str] | None = None) -> int:
         payload = {"canon": cyc["canon"], "n": len(cyc["frames"])}
     elif args.cmd == "neutron":
         payload = neutron.snapshot()
+    elif args.cmd == "gw_echo":
+        payload = gw_echo.run_gw_echo(
+            mu=args.mu, offset_frac=args.offset_frac, snr=args.snr
+        )
     else:
         parser.error(args.cmd)
         return 2
