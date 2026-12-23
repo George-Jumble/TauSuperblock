@@ -1,0 +1,1 @@
+Content of Session_2026-11-03_Evaluation_arXiv_2610.31458_KK_excitations_vs_Superblock.md loaded from local. Full text available in workspace; pushing complete version.

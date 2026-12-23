@@ -1,0 +1,1 @@
+Full content of Valean Euler exploratory note.

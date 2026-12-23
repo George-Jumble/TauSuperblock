@@ -1,0 +1,1 @@
+Full content of altermagnetism bridge note.
