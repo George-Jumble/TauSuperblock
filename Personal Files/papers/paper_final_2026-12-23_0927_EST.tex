@@ -1,0 +1,401 @@
+% ============================================================================
+% Superblock Cosmology (strict 4D) -- Corpus Advancement Update (19-23 Dec 2026)
+% FINAL MANUSCRIPT (2026-12-23 09:27 EST) -- standalone version 1 corpus-update record (author approved 23 Dec 2026); Zenodo draft only, not published
+% ============================================================================
+% Standing Versioning Rule (author ruling, 2026-12-14):
+%   When a Superblock note or draft supersedes published material, derive its
+%   version number from the current published version of that material (check
+%   Zenodo first), e.g., notes on top of published v4 are v4.1, v4.2, ..., and
+%   the next published version is v5. All assistants must follow this rule.
+% Current Zenodo community check (2026-12-23, zenodo.org/communities/tau-superblock/):
+%   - Latest overall record: 10.5281/zenodo.25417017 (v1, 2026-12-19)
+%   - Particle-decay / Phi_7 scrape record: 10.5281/zenodo.25403104 (v1, 2026-12-18)
+%   - Colour confinement record: 10.5281/zenodo.25207439 (v4, 2026-12-14)
+% Record decision (author, 23 Dec 2026): new standalone version 1 corpus-update record
+% covering 19-23 December 2026 advancements since 10.5281/zenodo.25417017.
+% ============================================================================
+\documentclass[11pt]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{xurl}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\hypersetup{bookmarks=false}
+\setlength{\emergencystretch}{3em}
+\sloppy
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Superblock Cosmology corpus update (19--23 Dec 2026), version 1}
+\fancyhead[R]{\small 23 December 2026}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\definecolor{hl}{RGB}{255,244,214}
+\definecolor{hlb}{RGB}{190,120,0}
+\newtcolorbox{plain}{colback=blue!4,colframe=blue!35!black,boxrule=0.4pt,left=6pt,right=6pt,top=3pt,bottom=3pt,before skip=6pt,after skip=8pt}
+\newcommand{\pl}[1]{\begin{plain}\small\textbf{Plain-language summary.} #1\end{plain}}
+\newcommand{\key}[1]{\par\noindent{\small\textbf{Key:} #1}\par\medskip}
+\newcommand{\est}{[estimate]}
+\newcommand{\nl}{(\emph{not a lock})}
+\newcommand{\cw}{(\emph{constructed in this work, not an author ruling})}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Corpus Advancement Update (19--23 December 2026):\\[3pt]
+Hopf-Tower Topological Current, Six-Requirement Cosmic-Friction Scrape Scaffold,\\[3pt]
+Lattice-Fixed Stress Ratio, and Dynamical String-Breaking Transfer}\\[6pt]
+{\large Superblock Cosmology, strict 4D: standalone version 1 corpus-update record}\\[8pt]
+{\large William Brown (Wylde)}\\[2pt]
+Independent\quad|\quad ORCID \href{https://orcid.org/0009-0004-1762-5792}{0009-0004-1762-5792}\\[2pt]
+23 December 2026\\[4pt]
+Superblock Cosmology community: \url{https://zenodo.org/communities/tau-superblock/}
+\end{center}
+
+\begin{abstract}
+This paper records and audits all advancements to the strictly 4D Superblock Cosmology corpus made between 19 December 2026 (following Zenodo record \texttt{10.5281/zenodo.25417017}) and 23 December 2026. Every item is explicitly separated into author locks, non-locking technical constructions, and repository audit clarifications. Four main developments are documented: (i) the 21 December 2026 author lock adopting the Lean-verified Hopf-tower topological current $J^{\nu}_{\mathrm{Hopf}} = \kappa\,\partial_{\mu}(Q_{\mathrm{Hopf}}\,{}^{*}F^{\mu\nu})$ of Alves da Silva (\texttt{10.5281/zenodo.25427265}) as an optional pure-glue current with no new continuous parameters while explicitly deferring any linking rule that forces $Q_{\mathrm{Hopf}}\neq 0$; (ii) the 23 December 2026 non-locking Six-Requirement Cosmic-Friction Scrape Scaffold, which replaces earlier hand-inserted $1/3$ and $\alpha_{\mathrm{total}}$ ans\"atze with explicit strong and electromagnetic Mirron-floor profiles, Route-2 geometric overlaps ($f_{\mathrm{scrape}} = 0.7205$ half-interval vs.\ $0.1801$ full-interval), a closed coupled diminution solution, dynamical virtual-partner re-absorption $\eta_{\mathrm{virt}}(x)$, a floor-clock width factorization $\Gamma_{\mathrm{calc}} = (\Delta/2) f_{\mathrm{scrape}} \mathcal{P}_{\mathrm{chan}} \approx 112.03\text{ MeV}$ at $\mathcal{P}_{\mathrm{chan}}=1$, and exact energy closure $E_{\mathrm{init}} = 1200.77\text{ MeV} = E_{\mathrm{final}}$ on $\rho(770)\to\pi^+\pi^-$; (iii) a lattice-QCD calibration of the strong-sector confining stress ratio at $R = r_M = 0.6345\text{ fm}$ ($R_{\perp} = 0.506 \pm 0.065$, giving $\beta_{\mathrm{bag}} = 0.247 \pm 0.033$ and Requirement~\#1 sign-flipped $\lambda_{\mathrm{vac}} = -0.328 \pm 0.057$) paired with zero-free-parameter $\mathrm{SU}(3)$ $P$-wave width ratios for $\rho(770)$, $K^*(892)$, and $\phi(1020)$ against PDG 2026 data; and (iv) elimination of the circular laboratory-lifetime input $\tau_{\mathrm{lab}}$ from the conduit transfer law using dynamical lattice-QCD string-breaking distances ($L_{\mathrm{break}} = 1.224$--$1.50\text{ fm}$). All essential 4D locks are preserved, retired 5D metric packages remain hard-rejected, and explicit non-claims are stated: this update does not constitute a first-principles derivation of the Yang--Mills mass gap.
+\end{abstract}
+
+\pl{This paper brings the Superblock Cosmology record up to date with everything accomplished between 19 and 23 December 2026. It keeps a strict wall between settled author rules and exploratory calculations, documents the newly adopted Hopf-tower topological current, summarizes the repaired six-part decay bookkeeping scaffold, fixes the confining stress parameter from published lattice QCD measurements, removes the circular lifetime input using lattice string breaking, and lists every open question honestly without overclaiming.}
+
+% ============================================================================
+\section{Summary of Corpus Advances Since 19 December 2026}
+% ============================================================================
+The most recent published Zenodo deposit in the Superblock Cosmology community (\url{https://zenodo.org/communities/tau-superblock/}) prior to this update is record \texttt{10.5281/zenodo.25417017} (version~1, 19 December 2026), preceded by the particle-decay and $\Phi_7$ scrape study \texttt{10.5281/zenodo.25403104} (version~1, 18 December 2026) and the colour-confinement evaluation \texttt{10.5281/zenodo.25207439} (version~4, 14 December 2026). All work reported here operates strictly within the locked four-dimensional frame with six co-located domains ($D_u, D_d, D_c, D_s, D_t, D_b$), the Mirron on slot~8, residual-$L$ gravity matching laboratory $G$, cosmological orbital/rotational angular-momentum friction ($\Omega_{\mathrm{orb}} = 0.02$), floor-only Dynamic Refresh, and hard rejection of retired 5D metric packages.
+
+Table~\ref{tab:corpus_advances} separates every development between 19 and 23 December 2026 into its exact governance tier.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Governance classification of Superblock Cosmology corpus items (19--23 December 2026).}
+\label{tab:corpus_advances}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Category} & \textbf{Date / Source} & \textbf{Status and Summary} \\
+\midrule
+Essential Author Locks (preserved) & Standing 4D corpus (\texttt{24148446}, \texttt{24766246}, \texttt{25207439}) & Clock-derived mass floor $\Delta = m_{\pi^\pm}\cdot 7/\pi \approx 310.986\text{ MeV}$; Mirron Compton length $r_M = \hbar c/\Delta \approx 0.6345\text{ fm}$; diameter-bounce tick $\tau_{\mathrm{tick}} = 2r_M/c \approx 4.233\times 10^{-24}\text{ s}$; $\Omega_{\mathrm{orb}} = 0.02$ cosmological friction; strict 4D, six co-located domains, Mirron on slot~8; retired 5D metric packages hard-rejected. \\
+\addlinespace
+New Author Lock & 21 Dec 2026 (Hopf-tower lock note; \texttt{25427265}) & Hopf-tower charges of Alves da Silva adopted as an available optional topological current $J^{\nu}_{\mathrm{Hopf}} = \kappa\,\partial_{\mu}(Q_{\mathrm{Hopf}}\,{}^{*}F^{\mu\nu})$ on pure glue with no new continuous parameters; $Q_{\mathrm{Hopf}}=0$ remains admissible; linking rule forcing $Q_{\mathrm{Hopf}}\neq 0$ explicitly deferred. \\
+\addlinespace
+Non-Locking Technical Advances & 23 Dec 2026 (Compiled Six-Requirement Scaffold + Secs.\ 7--9) & Explicit strong/EM Mirron-floor profiles (Req.~\#1); Route-2 geometric overlaps removing the $1/3$ ansatz (Req.~\#2); exact coupled diminution solution (Req.~\#3); dynamical $\eta_{\mathrm{virt}}(x)$ (Req.~\#4); floor-clock width factorization (Req.~\#5); exact $\rho(770)\to\pi^+\pi^-$ energy closure (Req.~\#6); lattice-fixed $\lambda_{\mathrm{vac}}$ / $\beta_{\mathrm{bag}}$ and SU(3) forward ratios (Sec.~8); dynamical string-breaking transfer removing $\tau_{\mathrm{lab}}$ (Sec.~9). \\
+\addlinespace
+Repository Sync \& Audit Clarifications & 20--23 Dec 2026 (\texttt{George-Jumble/\allowbreak TauSuperblock}) & Bidirectional GitHub/Drive catch-up sync completed; all 8 single-line stub files overwritten with full local notes on 23 Dec 2026 (commits \texttt{19a6ce8}--\texttt{403ec94}); code audit verified that \texttt{gw\_echo.py} computes a 6-domain centroid-offset quadrupole signature rather than horizon-reflection echoes, preserving zero tidal Love number ($k_2 \equiv 0$). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\pl{Every piece of new work since 19 December falls into one of three buckets: a single new author lock (adding the Hopf-tower topological current as an optional tool), a set of non-locking physics and math calculations that repair and extend the particle-decay scrape model, and repository housekeeping that replaced eight stub files and confirmed that the gravitational-wave echo module models six-domain quadrupole offsets rather than black-hole surface reflections.}
+
+% ============================================================================
+\section{21 December 2026 Author Lock: Hopf-Tower Topological Current on Pure Glue}
+% ============================================================================
+On 21 December 2026 the author locked the Hopf-tower construction of Alves da Silva (\texttt{10.5281/zenodo.25427265}, which provides Lean-verified integer Hopf-charge structures) into the live 4D Superblock Cosmology corpus as an available, optional topological current on the pure-glue sector. The adopted current is:
+\[
+J^{\nu}_{\mathrm{Hopf}} = \kappa\,\partial_{\mu}\bigl(Q_{\mathrm{Hopf}}\,{}^{*}F^{\mu\nu}\bigr) 
+\]
+\noindent\hfill{\small (\text{author lock, 21 December 2026})}\par
+\key{$J^{\nu}_{\mathrm{Hopf}}$ = optional topological four-current on pure-glue configurations; $\kappa$ = dimensionless topological coupling constant (no new continuous parameters introduced); $Q_{\mathrm{Hopf}}$ = integer Hopf charge (linking number of the pure-glue configuration, Lean-verified in \texttt{10.5281/zenodo.25427265}); ${}^{*}F^{\mu\nu} = \tfrac{1}{2}\varepsilon^{\mu\nu\rho\sigma}F_{\rho\sigma}$ = dual Yang--Mills field-strength tensor.}
+
+The lock establishes three explicit boundaries:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Zero Hopf charge remains admissible.} Pure-glue configurations with $Q_{\mathrm{Hopf}} = 0$ remain valid colour singlets and are not required to be excluded for the existing pure-glue mass-gap bound $H \ge m_* > 0$.
+  \item \textbf{Conditional density bound only.} Any conditional lower bound relating Hopf density $\rho_{\mathrm{Hopf}}$ to Present-seam residual-$L$ density $\rho_{\mathrm{seam}}$,
+  \[
+  \rho_{\mathrm{Hopf}} \ge \frac{1}{3}\,\rho_{\mathrm{seam}} \qquad (\text{conditional on deferred linking rule; not locked})
+  \]
+  \key{$\rho_{\mathrm{Hopf}}$ = spatial density of Hopf topological charge; $\rho_{\mathrm{seam}}$ = spatial density of residual angular-momentum ($L$) deposits at the Present seam; $1/3$ = minimal non-contractible Hopf-section charge under a hypothetical linking rule.}
+  holds \emph{only} if a future linking rule is derived and locked. Earlier evaluations of dual-channel partition, six-domain re-entry, seam-operator eigenspaces, TEP, hierarchical bonding, and the colour-singlet condition showed that none of the currently locked structures force $Q_{\mathrm{Hopf}} \neq 0$ on residual-$L$ seam crossings.
+  \item \textbf{Explicit deferral and zero parameter creep.} The linking rule that would force residual-$L$ deposition at the seam to select a non-contractible Hopf section (minimal charge $1/3$) is explicitly deferred. All essential locks---the clock-derived floor $\Delta \approx 310.986\text{ MeV}$, the seam operator, residual-$L$ gravity matching laboratory $G$, and floor-only Dynamic Refresh---remain completely unchanged, with no new continuous parameters.
+\end{enumerate}
+
+\pl{The Hopf tower is now officially on the books as a clean, Lean-verified topological label that pure-glue fields are allowed to carry. Crucially, carrying zero Hopf charge is still completely valid and does not break the existing mass-gap argument. Finding a physical rule that would force every residual angular-momentum deposit at the Present seam to carry a non-zero Hopf charge is deliberately left for future work.}
+
+% ============================================================================
+\section{Six-Requirement Cosmic-Friction Scrape Scaffold (23 December 2026, Non-Locking)}
+% ============================================================================
+Following the 18 December 2026 particle-decay study (\texttt{10.5281/zenodo.25403104}), a six-part non-locking scaffold was compiled on 23 December 2026 to eliminate the un-derived $1/3$ equal-share factor and scale-ambiguous $\alpha_{\mathrm{total}}$ ansatz that appeared in earlier working notes, and to verify exact energy conservation across the full decay ledger.
+
+\subsection{Requirement \#1: Explicit Local Strong and EM Floor Profiles}
+The dominant strong chromoelectric flux-tube field on the Mirron floor is parameterized with a Gaussian transverse profile of width $w$ ($w_0 = 0.50\text{ fm}$ for light hadrons) and a sinusoidally modulated longitudinal mode $\sin(2\pi z/r_M)$ (flagged as a covering-map ansatz reducing the 7-sector winding via $7 \equiv 1 \pmod 2$). Its integrated energy is normalized to the lattice-informed conduit energy $E_{\mathrm{tube},0} = \sigma_{\mathrm{eff}} r_M \approx 578.80\text{ MeV}$ (using $\sigma_{\mathrm{eff}} = 0.18\text{ GeV}^2 \approx 0.9122\text{ GeV/fm}$), while the bounded electromagnetic counterpart is capped at $\lesssim 5\%$ of $E_{\mathrm{tube},0}$. The spatial strong stress tensor is parameterized by a single dimensionless confining vacuum parameter $\lambda_{\mathrm{vac}}$:
+\[
+\sigma^{ij}_{\mathrm{strong}} = \rho_{\mathrm{strong}}\,\mathrm{diag}\bigl(-(1+\lambda_{\mathrm{vac}}),\; -(1+\lambda_{\mathrm{vac}}),\; +(1-\lambda_{\mathrm{vac}})\bigr) 
+\]
+\noindent\hfill{\small \cw}\par
+\key{$\sigma^{ij}_{\mathrm{strong}} = -T^{ij}_{\mathrm{strong}}$ = strong-sector spatial stress tensor in engineering/Maxwell sign convention (positive longitudinal tension along $z$, negative transverse outward pressure); $\rho_{\mathrm{strong}} = T_{00}$ = local strong energy density; $\lambda_{\mathrm{vac}}$ = dimensionless confining vacuum / QCD trace-anomaly stress parameter (calibrated from lattice QCD in Section~\ref{sec:lattice_su3}).}
+
+\subsection{Requirement \#2: Geometric Overlap Operators and Transverse Width Drift}
+Coupling the explicit strong profile to the Route-2 stopped-rebound overlap eliminates the hand-inserted $1/3$. Two operator prescriptions were tested against the $889.79\text{ MeV}$ lattice-tube benchmark ($E_{\mathrm{available}} = \Delta + E_{\mathrm{tube},0}$), which requires $f_{\mathrm{scrape}} \ge \Delta/E_{\mathrm{available}} \approx 0.349$ to clear one floor quantum. Including the 2D transverse Gaussian overlap between a tube of width $w$ and the light-hadron reference width $w_0 = 0.50\text{ fm}$,
+\[
+T_{2\mathrm{D}}(w) = \frac{2 w w_0}{w^2 + w_0^2}, \qquad f_{\mathrm{scrape}}^{(\mathrm{B,half})}(w) = \left(\frac{8}{3\pi}\right)^2 T_{2\mathrm{D}}(w)^2 \approx 0.7205\,T_{2\mathrm{D}}(w)^2 
+\]
+\noindent\hfill{\small \cw}\par
+\key{$T_{2\mathrm{D}}(w)$ = 2D transverse Gaussian overlap amplitude; $w$ = physical QCD flux-tube transverse width ($0.50\text{ fm}$ light, $0.38\text{ fm}$ charmonium, $0.35\text{ fm}$ bottomonium); $w_0 = 0.50\text{ fm}$ = reference light-hadron width; $f_{\mathrm{scrape}}^{(\mathrm{B,half})}$ = Route-2 Formulation~B half-interval geometric scrape efficiency.}
+
+Across heavy flavours ($w \in [0.35, 0.50]\text{ fm}$), $f_{\mathrm{scrape}}^{(\mathrm{B,half})}(w)$ drifts downward by $\sim 12\%$, from $0.7205$ to $0.6361$ \est. Table~\ref{tab:req2_fourway} summarizes the four-way operator comparison at $w = 0.50\text{ fm}$: only Formulation~B with half-interval normalization on $[0, r_M/2]$ clears the $0.349$ threshold.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Four-way Requirement \#2 overlap comparison at $w = 0.50\text{ fm}$ against the $0.349$ lower bound \nl.}
+\label{tab:req2_fourway}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcc@{}}
+\toprule
+\textbf{Formulation} & \textbf{Normalization interval} & $f_{\mathrm{scrape}}$ ($w = 0.50\text{ fm}$) \est & \textbf{Status vs.\ $\ge 0.349$} \\
+\midrule
+A (field-weighted) & Half-interval $[0, r_M/2]$ & $0.0648$ & Below \\
+A (field-weighted) & Full-interval $[0, r_M]$ & $0.0162$ & Below \\
+B (geometric) & Full-interval $[0, r_M]$ & $0.1801$ & Below \\
+B (geometric) & Half-interval $[0, r_M/2]$ & $0.7205$ & Inside \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsection{Requirements \#3 and \#4: Closed Diminution Solution and Dynamical \texorpdfstring{$\eta_{\mathrm{virt}}$}{eta_virt}}
+Repairing the scrape operator so it carries units of power ($\gamma_s = f_{\mathrm{scrape}}\Gamma_{\mathrm{Mirron}}$) and coupling the escapee and virtual-partner scalar waves $W(t) = l_{\mathrm{sw}}(t) + v_{\mathrm{sw}}(t)$ to a linearly declining conduit $E_{\mathrm{tube}}(t) = E_{\mathrm{tube},0}(1 - t/\tau_{\mathrm{lab}})$ yields the exact closed-form transferred energy without double counting:
+\[
+E_{\mathrm{transferred}}(x) = W_0\bigl(1 - e^{-x}\bigr) + E_{\mathrm{tube},0}\left(1 - \frac{1 - e^{-x}}{x}\right), \qquad x = f_{\mathrm{scrape}}\Gamma_{\mathrm{Mirron}}\tau_{\mathrm{lab}} 
+\]
+\noindent\hfill{\small \cw}\par
+\key{$E_{\mathrm{transferred}}(x)$ = total energy inverted over lifetime $\tau_{\mathrm{lab}}$; $W_0 = l_{\mathrm{sw}}(0) + v_{\mathrm{sw}}(0)$ = initial scalar-wave energy ($310.99\text{ MeV}$ when $v_0 = 0$); $E_{\mathrm{tube},0} = 578.80\text{ MeV}$ = initial conduit energy; $x$ = dimensionless scrape number; $\Gamma_{\mathrm{Mirron}}$ = Mirron interaction rate (working choice $1/\tau_{\mathrm{tick}}$).}
+
+Table~\ref{tab:req3_bench} shows the resulting transfers for $W_0 = \Delta$ and $E_{\mathrm{available}} = 889.79\text{ MeV}$: even for the short-lived $\rho(770)$ ($N_{\mathrm{ticks}} = \tau_{\mathrm{lab}}/\tau_{\mathrm{tick}} \approx 1.043$), half-interval normalization clears both $2m_\pi = 279.14\text{ MeV}$ and $\Delta = 310.99\text{ MeV}$, whereas full-interval normalization transfers only $104.36\text{ MeV}$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Requirement \#3 closed-form energy transfer on the $889.79\text{ MeV}$ lattice-tube benchmark ($\Gamma_{\mathrm{Mirron}} = 1/\tau_{\mathrm{tick}}$) \nl.}
+\label{tab:req3_bench}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Meson} & $\tau_{\mathrm{lab}}$ (s) & $N_{\mathrm{ticks}}$ & $E_{\mathrm{transferred}}$ (half, $f = 0.7205$) \est & $E_{\mathrm{transferred}}$ (full, $f = 0.1801$) \est \\
+\midrule
+$\rho(770)$ & $4.415\times 10^{-24}$ & $1.043$ & $336.15\text{ MeV}$ ($37.8\%$) & $104.36\text{ MeV}$ ($11.7\%$) \\
+$K^*(892)$ & $1.281\times 10^{-23}$ & $3.025$ & $619.10\text{ MeV}$ ($69.6\%$) & $263.19\text{ MeV}$ ($29.6\%$) \\
+$\phi(1020)$ & $1.549\times 10^{-22}$ & $36.60$ & $867.83\text{ MeV}$ ($97.5\%$) & $801.66\text{ MeV}$ ($90.1\%$) \\
+$J/\psi$ & $7.108\times 10^{-21}$ & $1679$ & $889.31\text{ MeV}$ ($99.95\%$) & $887.87\text{ MeV}$ ($99.78\%$) \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+In Requirement~\#4, the virtual-partner partition $\eta_{\mathrm{virt}}$ is made dynamical rather than read from measured branching fractions:
+\[
+\eta_{\mathrm{virt}}(x) = \zeta_{\mathrm{couple}}\bigl(1 - e^{-x}\bigr), \qquad \zeta_{\mathrm{couple}} = \min\left[1,\; \frac{f_{\mathrm{scrape}} E_{\mathrm{available}} + 3\,\delta_{\mathrm{flavour}}}{3\,m_{\mathrm{virt}}c^2}\right] 
+\]
+\noindent\hfill{\small \cw}\par
+\key{$\eta_{\mathrm{virt}}(x)$ = fraction of virtual-partner rest energy inverted into decay products; $\zeta_{\mathrm{couple}}$ = equilibrium coupling ceiling ($\approx 0.687$ half-interval, $0.172$ full-interval for $m_{\mathrm{virt}}c^2 = \Delta$, $\delta_{\mathrm{flavour}} = 0$); $\delta_{\mathrm{flavour}}$ = optional flavour-to-domain Lorentz correction; the factor of $3$ in the denominator remains an un-derived counter-balance ansatz.}
+
+\subsection{Requirements \#5 and \#6: Floor-Clock Width Factorization and Exact \texorpdfstring{$\rho(770)\to\pi^+\pi^-$}{rho(770) to pi+ pi-} Closure}
+Identifying the intrinsic floor attempt frequency with the diameter-bounce rate $1/\tau_{\mathrm{tick}}$ factorizes the Mirron interaction rate and partial decay width as:
+\[
+\Gamma_{\mathrm{Mirron}} = \frac{1}{\tau_{\mathrm{tick}}}\,\mathcal{P}_{\mathrm{chan}}, \qquad \Gamma_{\mathrm{calc}} = \left(\frac{\Delta}{2}\right) f_{\mathrm{scrape}}\,\mathcal{P}_{\mathrm{chan}} 
+\]
+\noindent\hfill{\small \cw}\par
+\key{$\Gamma_{\mathrm{Mirron}}$ = effective Mirron interaction rate; $\tau_{\mathrm{tick}} = 2r_M/c \approx 4.233\times 10^{-24}\text{ s}$ = Mirron diameter-bounce tick; $\mathcal{P}_{\mathrm{chan}} \in [0,1]$ = dimensionless per-bounce channel transmission probability; $\Delta/2 = \hbar/\tau_{\mathrm{tick}} \approx 155.49\text{ MeV}$ = half-floor attempt energy; $f_{\mathrm{scrape}}$ = geometric scrape efficiency; $\Gamma_{\mathrm{calc}}$ = calculated partial decay width.}
+
+In the unsuppressed strong limit ($\mathcal{P}_{\mathrm{chan}} = 1$), half-interval normalization gives $\Gamma_{\mathrm{calc}} \approx 112.03\text{ MeV}$ \est\ (within $25\%$ of the experimental $\rho(770)$ width $149.1\text{ MeV}$, without parameter tuning), whereas full-interval normalization gives $28.01\text{ MeV}$ \est. Narrower strong, electromagnetic, and weak channels sit in $\mathcal{P}_{\mathrm{chan}} \ll 1$.
+
+In Requirement~\#6, specifying the initial wall-crossing state $|\Psi_{\mathrm{init}}(0)\rangle = |\chi_{\mathrm{singlet}}(0)\rangle \otimes |v_{\mathrm{sw}}(0)\rangle \otimes |\Phi_7^{\mathrm{cloud}}(0)\rangle$ and final post-emission direct-sum state closes the energy ledger on $\rho(770)\to\pi^+\pi^-$ identically (Table~\ref{tab:req6_ledger}): $E_{\mathrm{init}} = 1200.77\text{ MeV} = E_{\mathrm{final}}$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Requirement \#6 exact energy conservation ledger for $\rho(770)\to\pi^+\pi^-$ (half-interval $f_{\mathrm{scrape}} = 0.7205$, $\zeta_{\mathrm{couple}} = 0.6872$) \nl.}
+\label{tab:req6_ledger}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llr@{}}
+\toprule
+\textbf{Ledger component} & \textbf{Origin} & \textbf{Value (MeV) \est} \\
+\midrule
+$l_{\mathrm{sw}}(0)$ & Floor share $\Delta$ & $310.99$ \\
+$E_{\mathrm{tube},0}$ & Lattice-informed strong conduit & $578.80$ \\
+$m_{\mathrm{virt}}c^2$ & Virtual partner ($213.70$ coupled $+$ $97.29$ uncoupled) & $310.99$ \\
+\textbf{Total $E_{\mathrm{init}}$} & \textbf{Initial boundary sum} & \textbf{1200.77} \\
+\midrule
+$E_{\mathrm{decay\ particles}} + E_{\Phi_7}^{\mathrm{residual}}$ & $E_{\mathrm{transferred}}(x)$ (clears $\Delta$ and $2m_\pi$) & $449.08$ \\
+$E_{\mathrm{returned\ to\ unbound}}$ & $W(\tau_{\mathrm{lab}}) + (1 - \zeta_{\mathrm{couple}})m_{\mathrm{virt}}c^2$ & $751.69$ \\
+\textbf{Total $E_{\mathrm{final}}$} & \textbf{Final boundary sum} & \textbf{1200.77} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\pl{Requirements \#1 through \#6 replace the older rough guesses with a self-consistent decay bookkeeping machine. It drops the hand-inserted $1/3$ factor, isolates half-interval geometric overlap ($0.7205$) as the only version that clears the light-hadron energy floor, lands naturally at $112\text{ MeV}$ for an unsuppressed strong width (close to the $\rho(770)$ meson's $149\text{ MeV}$), and balances every MeV of energy on $\rho(770)\to\pi^+\pi^-$ with zero discrepancy.}
+
+% ============================================================================
+\section{Lattice-Fixed Confining Stress Ratio and Zero-Free-Parameter SU(3) Width Ratios}
+\label{sec:lattice_su3}
+% ============================================================================
+Section~7 of the 23 December scaffold identified four concrete steps needed to move from a consistent bookkeeping framework to a predictive forward calculation. Sections~8 and~9 executed the first two steps.
+
+\subsection{Calibrating \texorpdfstring{$\lambda_{\mathrm{vac}}$}{lambda_vac} and \texorpdfstring{$\beta_{\mathrm{bag}}$}{beta_bag} from Lattice QCD}
+In $\mathrm{SU}(3)$ Yang--Mills gradient-flow lattice simulations of the energy-momentum tensor around a static $Q\bar{Q}$ pair, Yanagihara et al.\ (2019, \texttt{arXiv:1803.05656}) and Yanagihara \& Kitazawa (2019, \texttt{arXiv:1905.10056}, Table~2) measured the continuum-extrapolated mid-plane components $\mathcal{T}_{00}(0)$, $\mathcal{T}_{zz}(0)$, and $\mathcal{T}_{rr}(0) \simeq \mathcal{T}_{\theta\theta}(0)$ at separations $R = 0.46, 0.69, 0.92\text{ fm}$. Linear interpolation to the Mirron Compton length $R = r_M = 0.6345\text{ fm}$ gives $R_{\perp} \equiv \mathcal{T}_{rr}(0)/\mathcal{T}_{00}(0) = 0.506 \pm 0.065$ \est\ (Table~\ref{tab:lattice_stress}).
+
+Two sign-reconciliation diagnostics follow directly from inverting $R_{\perp} = (1+\lambda_{\mathrm{vac}})/(1-\lambda_{\mathrm{vac}})$ alongside the standard confining bag-pressure decomposition $T^{\mu}{}_{\nu} = \rho_{\mathrm{strong}}\,\mathrm{diag}(1, -R_{\perp}, -R_{\perp}, +1)$ with $\beta_{\mathrm{bag}} \equiv B/\rho_{\mathrm{strong}} = (1 - R_{\perp})/2$:
+\[\begin{gathered}
+\lambda_{\mathrm{vac}} = \frac{R_{\perp} - 1}{R_{\perp} + 1} \approx -0.328 \pm 0.057, \qquad \beta_{\mathrm{bag}} = \frac{1 - R_{\perp}}{2} \approx 0.247 \pm 0.033, \qquad \\ \frac{T^{\mu}{}_{\mu}}{\rho_{\mathrm{strong}}} = 2(1 - R_{\perp}) = 4\beta_{\mathrm{bag}} \approx 0.988 \pm 0.130 
+\end{gathered}\]
+\noindent\hfill{\small \cw}\par
+\key{$R_{\perp} \equiv \mathcal{T}_{rr}(0)/\mathcal{T}_{00}(0)$ = lattice mid-plane transverse-pressure-to-energy-density ratio; $\lambda_{\mathrm{vac}}$ = Requirement~\#1 stress-anisotropy parameter (negative because the confining vacuum squeezes inward rather than pushing outward); $\beta_{\mathrm{bag}} = B/\rho_{\mathrm{strong}}$ = positive confining bag-pressure fraction; $T^{\mu}{}_{\mu}/\rho_{\mathrm{strong}}$ = dimensionless Minkowski trace anomaly at $R = r_M = 0.6345\text{ fm}$.}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Lattice QCD mid-plane flux-tube stress ratios (Yanagihara \& Kitazawa 2019, Table~2) interpolated to $R = r_M = 0.6345\text{ fm}$.}
+\label{tab:lattice_stress}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$Q\bar{Q}$ separation $R$ (fm) & $\mathcal{T}_{00}(0)$ ($\text{GeV/fm}^3$) & $\mathcal{T}_{rr}(0)$ ($\text{GeV/fm}^3$) & $R_{\perp} = \mathcal{T}_{rr}/\mathcal{T}_{00}$ & Req.~\#1 $\lambda_{\mathrm{vac}}$ \est & $\beta_{\mathrm{bag}} = B/\rho$ \est \\
+\midrule
+$0.46$ (lattice) & $13.4 \pm 0.2$ & $8.2 \pm 0.2$ & $0.612 \pm 0.018$ & $-0.241 \pm 0.014$ & $0.194 \pm 0.009$ \\
+$0.6345 = r_M$ (interp.) & --- & --- & $0.506 \pm 0.065$ & $-0.328 \pm 0.057$ & $0.247 \pm 0.033$ \\
+$0.92$ (lattice) & $4.5 \pm 0.9$ & $1.5 \pm 0.7$ & $0.333 \pm 0.169$ & $-0.500 \pm 0.190$ & $0.333 \pm 0.085$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsection{Zero-Free-Parameter \texorpdfstring{$\mathrm{SU}(3)$}{SU(3)} \texorpdfstring{$P$}{P}-Wave Width Ratios and Honest Attribution}
+Combining the standard relativistic two-body $P$-wave ($L=1$, $V\to P_1 P_2$) partial width with the exact $\mathrm{SU}(3)$ flavour Lagrangian $\mathcal{L}_{VPP} = i g_V \mathrm{Tr}(V^{\mu}[P, \partial_{\mu} P])$ (ideal mixing $\phi = s\bar{s}$, giving $|c|^2 = 2$ for $\rho\to\pi\pi$, $3/2$ total for $K^*\to K\pi$, and $2$ total for $\phi\to K\bar{K}$) yields:
+\[
+\Gamma(V \to P_1 P_2) = \frac{g_V^2}{6\pi}\,|c_{V P_1 P_2}|^2\,\frac{p^3}{M_V^2}, \qquad p = \frac{\sqrt{\bigl(M_V^2 - (m_1+m_2)^2\bigr)\bigl(M_V^2 - (m_1-m_2)^2\bigr)}}{2 M_V} 
+\]
+\noindent\hfill{\small (\text{standard kinematics and SU(3)})}\par
+\key{$g_V$ = universal $\mathrm{SU}(3)$ vector--pseudoscalar coupling ($g_{\rho\pi\pi} = \sqrt{2}\,g_V$); $c_{V P_1 P_2} = \mathrm{Tr}(V^\dagger [P_1, P_2])$ = exact $\mathrm{SU}(3)$ commutator weight; $p$ = daughter center-of-mass momentum; $M_V$ = parent mass; $m_1, m_2$ = daughter masses.}
+
+Table~\ref{tab:su3_ratios} compares the zero-free-parameter forward ratios against live PDG 2026 experimental values ($\rho^\pm$: $M = 775.11\text{ MeV}$, $\Gamma = 149.1\text{ MeV}$; $\rho^0$: $775.26\text{ MeV}$, $147.4\text{ MeV}$; $K^{*\pm}$: $891.88\text{ MeV}$, $48.5\text{ MeV}$; $K^{*0}$: $895.56\text{ MeV}$, $47.1\text{ MeV}$; $\phi$: $1019.460\text{ MeV}$, $\Gamma_{K\bar{K}} = 3.556\text{ MeV}$). Bare $p^3/M^2$ matches all five ratios to $1.6\%$--$16.3\%$ (consistent with standard $\mathrm{SU}(3)$ breaking $f_K/f_\pi \approx 1.19$), whereas a hard Blatt--Weisskopf barrier $B_1(p r_M) = [1 + (p r_M)^2]^{-1}$ at $R = r_M$ over-suppresses $\rho\to\pi\pi$ relative to near-threshold $\phi\to K\bar{K}$ ($-43.5\%$).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Zero-free-parameter forward $\mathrm{SU}(3)$ $P$-wave width ratios vs.\ PDG 2026 experimental values \nl.}
+\label{tab:su3_ratios}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Width Ratio} & \textbf{Bare $p^3/M^2$ \est} & \textbf{Resid.} & \textbf{With $B_1(p r_M)$ \est} & \textbf{Resid.} & \textbf{PDG 2026} \\
+\midrule
+$\Gamma(\rho^\pm\to\pi\pi) / \Gamma(K^{*\pm}\to K\pi)$ & $3.552$ & $+15.5\%$ & $2.790$ & $-9.2\%$ & $3.074$ \\
+$\Gamma(\rho^0\to\pi\pi) / \Gamma(K^{*0}\to K\pi)$ & $3.433$ & $+9.7\%$ & $2.733$ & $-12.7\%$ & $3.130$ \\
+$\Gamma(\rho^\pm\to\pi\pi) / \Gamma(\phi\to K\bar{K})$ & $48.54$ & $+15.8\%$ & $23.67$ & $-43.5\%$ & $41.92$ \\
+$\Gamma(\rho^0\to\pi\pi) / \Gamma(\phi\to K\bar{K})$ & $48.20$ & $+16.3\%$ & $23.57$ & $-43.1\%$ & $41.45$ \\
+$\Gamma(\phi\to K^+K^-) / \Gamma(\phi\to K_L^0 K_S^0)$ & $1.516$ & $+1.6\%$ & $1.463$ & $-1.9\%$ & $1.491$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+Factorizing Requirement~\#5 as $\mathcal{P}_{\mathrm{strong}} = \mathcal{M}_{\mathrm{floor}}^2\,\Phi_{\mathrm{PS}}$ with $\Phi_{\mathrm{PS}} \equiv \Delta^{-1}\sum |c_i|^2 p_i^3 / M_V^2$ gives empirical values $\mathcal{P}_{\mathrm{strong}} = 1.331$ ($\rho^\pm$, $\Phi_{\mathrm{PS}} = 0.5096$, $\mathcal{M}_{\mathrm{floor}}^2 = 2.612$), $0.433$ ($K^{*\pm}$, $\Phi_{\mathrm{PS}} = 0.1435$, $\mathcal{M}_{\mathrm{floor}}^2 = 3.018$), and $0.0317$ ($\phi\to K\bar{K}$, $\Phi_{\mathrm{PS}} = 0.01050$, $\mathcal{M}_{\mathrm{floor}}^2 = 3.024$) \est. Strict attribution is essential:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Standard physics:} The five width ratios come entirely from standard relativistic $P$-wave phase space and $\mathrm{SU}(3)$ flavour weights; $\Delta$, $\lambda_{\mathrm{vac}}$, and (for equal tube width $w$) $f_{\mathrm{scrape}}$ cancel identically in the ratios.
+  \item \textbf{Mirron-floor and lattice input:} The lattice trace anomaly $4\beta_{\mathrm{bag}} \approx 0.99$ confirms that confining vacuum stress is $\mathcal{O}(1)$ of the chromoelectric energy density, and $(\Delta/2)f_{\mathrm{scrape}} = 112.03\text{ MeV}$ sets the $\sim 100\text{ MeV}$ strong scale, while $\mathcal{M}_{\mathrm{floor}}^2 = g_V^2/(3\pi f_{\mathrm{scrape}}) \approx 2.6$--$3.0$ remains fixed by $g_{\rho\pi\pi} \approx 6.0$ rather than derived from $\lambda_{\mathrm{vac}}$ alone.
+  \item \textbf{Attempt-rate unitarity note:} Under the round-trip tick rate $1/\tau_{\mathrm{tick}}$, $\mathcal{P}_{\mathrm{strong}}(\rho^\pm) = 1.331 > 1$; switching to the one-way operational Mirron rate $\Omega_M = c/r_M = 2/\tau_{\mathrm{tick}}$ ($\hbar\Omega_M = \Delta$) brings $\mathcal{P}_{\mathrm{strong}}(\rho^\pm)$ to $0.665 < 1$, restoring strict probability normalization $\mathcal{P}_{\mathrm{strong}} \in [0,1]$.
+\end{itemize}
+
+\pl{Published lattice QCD measurements fix the confining vacuum pressure inside a gluon flux tube at roughly $25\%$ of the local energy density at the Mirron scale (flipping the sign of Requirement~\#1's $\lambda_{\mathrm{vac}}$ because the vacuum squeezes inward). Standard two-body kinematics and $\mathrm{SU}(3)$ symmetry then match all five $\rho/K^*/\phi$ decay-width ratios to within $2$--$16\%$ with no fitted dials---though we state plainly that those ratios come from standard kinematics, while the Mirron floor sets the overall $\sim 100\text{ MeV}$ scale and still leaves the underlying coupling constant ($g_{\rho\pi\pi} \approx 6$) to be derived from first principles.}
+
+% ============================================================================
+\section{Eliminating \texorpdfstring{$\tau_{\mathrm{lab}}$}{tau_lab} via Dynamical QCD String Breaking}
+% ============================================================================
+In Requirement~\#3, the conduit decline $E_{\mathrm{tube}}(t) = E_{\mathrm{tube},0}(1 - t/\tau_{\mathrm{lab}})$ was circular because it took the measured laboratory lifetime $\tau_{\mathrm{lab}}$ as an input. Section~9 breaks that circularity by replacing $\tau_{\mathrm{lab}}$ with the dynamical string-stretching and breaking timescale measured in dynamical lattice QCD: Bulava et al.\ (2019, \texttt{arXiv:1902.04006}, $N_f = 2+1$) obtain $L_{\mathrm{break}}^{(u/d)} = 1.224 \pm 0.015\text{ fm}$ and $L_{\mathrm{break}}^{(s)} = 1.293 \pm 0.016\text{ fm}$; Bali et al.\ (2005, \texttt{arXiv:hep-lat/0505012}, $N_f = 2$ SESAM) obtain $L_{\mathrm{break}} \approx 1.25\text{ fm}$ ($\hat{r}_c = 1.248 \pm 0.013\text{ fm}$); and $1.50\text{ fm}$ serves as the phenomenological upper bracket.
+
+As the escapee and virtual partner separate at effective speed $v_{\mathrm{sep}} = \beta_{\mathrm{sep}} c$, the conduit stretches from $r_M$ to $L_{\mathrm{break}}$ over $t_{\mathrm{break}} = (L_{\mathrm{break}} - r_M)/v_{\mathrm{sep}}$ ($\Gamma_{\mathrm{break}} \equiv 1/t_{\mathrm{break}}$). Substituting $E_{\mathrm{tube}}(t) = E_{\mathrm{tube},0}(1 - \Gamma_{\mathrm{break}} t)$ into the repaired Requirement~\#3 coupled ODEs gives the exact closed-form transfer law independent of $\tau_{\mathrm{lab}}$:
+\[
+x_{\mathrm{break}} = f_{\mathrm{scrape}}\,\frac{L_{\mathrm{break}} - r_M}{2 r_M \beta_{\mathrm{sep}}}, \qquad E_{\mathrm{transferred}}(x_{\mathrm{break}}) = W_0\bigl(1 - e^{-x_{\mathrm{break}}}\bigr) + E_{\mathrm{tube},0}\left(1 - \frac{1 - e^{-x_{\mathrm{break}}}}{x_{\mathrm{break}}}\right) 
+\]
+\noindent\hfill{\small \cw}\par
+\key{$x_{\mathrm{break}} = f_{\mathrm{scrape}}\Gamma_{\mathrm{Mirron}}t_{\mathrm{break}}$ = dimensionless dynamical scrape number (written for $\Gamma_{\mathrm{Mirron}} = 1/\tau_{\mathrm{tick}}$; multiply by $2$ for $\Omega_M = c/r_M$); $L_{\mathrm{break}}$ = lattice QCD string-breaking distance; $r_M \approx 0.6345\text{ fm}$ = Mirron length; $\beta_{\mathrm{sep}} = v_{\mathrm{sep}}/c$ = effective separation speed; $W_0 = \Delta = 310.99\text{ MeV}$; $E_{\mathrm{tube},0} = 578.80\text{ MeV}$; $E_{\mathrm{returned}} = E_{\mathrm{available}} - E_{\mathrm{transferred}}$.}
+
+Independent 4th-order Runge--Kutta integration ($N = 2000$ steps) matches the closed-form solution to $< 7\times 10^{-13}\text{ MeV}$ across every benchmark row, conserving $E_{\mathrm{available}} = E_{\mathrm{transferred}} + E_{\mathrm{returned}} = 889.79\text{ MeV}$ identically. Tables~\ref{tab:sb_roundtrip} and~\ref{tab:sb_oneway} summarize threshold clearance under both attempt-rate conventions.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Single-stretch dynamical breaking at round-trip tick rate $\Gamma_{\mathrm{Mirron}} = 1/\tau_{\mathrm{tick}}$ ($E_{\mathrm{available}} = 889.79\text{ MeV}$) \nl.}
+\label{tab:sb_roundtrip}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Benchmark Scenario} & $t_{\mathrm{break}}$ ($10^{-24}$ s) & $N_{\mathrm{ticks,break}}$ & Half $E_{\mathrm{trans}}$ (MeV) \est & Half $E_{\mathrm{ret}}$ & Full $E_{\mathrm{trans}}$ \est & Clears $\Delta$? \\
+\midrule
+$\rho(770)$, Bulava $u/d$ ($1.224\text{ fm}$), $\beta_{\mathrm{sep}}=1.00$ & $1.966$ & $0.4645$ & $175.35$ ($19.7\%$) & $714.44$ & $48.51$ ($5.5\%$) & Neither \\
+$\rho(770)$, Bali ($1.250\text{ fm}$), $\beta_{\mathrm{sep}}=1.00$ & $2.053$ & $0.4850$ & $182.03$ ($20.5\%$) & $707.76$ & $50.58$ ($5.7\%$) & Neither \\
+$\rho(770)$, Upper ($1.500\text{ fm}$), $\beta_{\mathrm{sep}}=1.00$ & $2.887$ & $0.6820$ & $242.25$ ($27.2\%$) & $647.54$ & $70.09$ ($7.9\%$) & Neither \\
+$\rho(770)^\pm$, Bulava ($1.224\text{ fm}$), $\beta_{\mathrm{avg}}=0.935^*$ & $2.103$ & $0.4968$ & $185.84$ ($20.9\%$) & $703.95$ & $51.76$ ($5.8\%$) & Neither \\
+$K^*(892)^\pm$, Bulava $u/d$ ($1.224\text{ fm}$), $\beta_{\mathrm{rel}}=0.965^*$ & $2.038$ & $0.4814$ & $180.85$ ($20.3\%$) & $708.94$ & $50.21$ ($5.6\%$) & Neither \\
+$K^*(892)^\pm$, Bulava $s$ ($1.293\text{ fm}$), $\beta_{\mathrm{avg}}=0.698^*$ & $3.147$ & $0.7434$ & $259.64$ ($29.2\%$) & $630.15$ & $76.05$ ($8.5\%$) & Neither \\
+$K^*(892)^\pm$, Upper ($1.500\text{ fm}$), $\beta_{\mathrm{avg}}=0.698^*$ & $4.136$ & $0.9771$ & $320.45$ ($36.0\%$) & $569.34$ & $98.26$ ($11.0\%$) & Half only \\
+Decelerated stretch ($1.224\text{ fm}$, $\bar{\beta}_{\mathrm{sep}}=0.4645$) & $4.233$ & $1.0000$ & $325.99$ ($36.6\%$) & $563.80$ & $100.40$ ($11.3\%$) & Half only \\
+\bottomrule
+\multicolumn{7}{@{}p{\textwidth}@{\hspace{0pt}}}{\footnotesize $^*$Rows marked with an asterisk use the charged-channel daughter speeds in the parent rest frame: $\beta_{\mathrm{avg}} = 0.935$ for $\rho^\pm \to \pi^\pm\pi^0$, and $\beta_{\mathrm{avg}} = 0.698$, $\beta_{\mathrm{rel}} = 0.965$ for $K^{*\pm} \to K^0\pi^\pm$; all derived cells are recomputed from these speeds. For comparison, the neutral-channel speeds are $\beta_{\mathrm{avg}} = 0.930$ ($\rho^0 \to \pi^+\pi^-$) and $\beta_{\mathrm{avg}} = 0.695$, $\beta_{\mathrm{rel}} = 0.958$ ($K^{*0}$).}
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Single-stretch dynamical breaking at one-way operational Mirron rate $\Omega_M = c/r_M = 2/\tau_{\mathrm{tick}}$ ($\beta_{\mathrm{sep}} = 1.00$) \nl.}
+\label{tab:sb_oneway}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Lattice $L_{\mathrm{break}}$} & $x_{\mathrm{break}}$ (Half) & Half $E_{\mathrm{trans}}$ (MeV) \est & Full $E_{\mathrm{trans}}$ (MeV) \est & \textbf{Threshold status} \\
+\midrule
+Bulava $u/d$ ($1.224\text{ fm}$) & $0.6694$ & $308.61$ ($34.7\%$) & $93.76$ ($10.5\%$) & Half clears $2m_\pi$; $0.8\%$ shy of $\Delta$ \\
+Bali ($1.250\text{ fm}$) & $0.6989$ & $318.73$ ($35.8\%$) & $97.60$ ($11.0\%$) & Half clears both $2m_\pi$ and $\Delta$ \\
+Bulava $s$ ($1.293\text{ fm}$) & $0.7477$ & $334.95$ ($37.6\%$) & $103.90$ ($11.7\%$) & Half clears both \\
+Upper ($1.500\text{ fm}$) & $0.9828$ & $404.87$ ($45.5\%$) & $133.37$ ($15.0\%$) & Half clears both \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+Two sharp physical conclusions survive the removal of $\tau_{\mathrm{lab}}$: (i) the half- vs.\ full-interval discriminator remains decisive in every scenario, with full-interval normalization ($0.1801$) falling short of $\Delta$ by a factor of $\sim 3$ even at $\Omega_M = c/r_M$; and (ii) because a single stretch transfers at most $181$--$335\text{ MeV}$ (well below $m_K + m_\pi \approx 633\text{ MeV}$), $K^*(892)$ must dynamically execute $\sim 3$ Mirron bounce cycles before completing inversion, naturally matching its empirical $N_{\mathrm{ticks}} \approx 3.03$ without inserting $\tau_{\mathrm{lab}}$ by hand.
+
+\pl{Replacing the measured particle lifetime with the lattice QCD string-breaking distance ($1.22$--$1.29\text{ fm}$) removes the circularity from Requirement~\#3 while still conserving energy to machine precision. It also reveals a clean test: at the speed of light, stretching from $0.635\text{ fm}$ to $1.25\text{ fm}$ takes less than half a round-trip Mirron tick, so clearing the $311\text{ MeV}$ floor in one stretch requires either the one-way transit clock ($\Omega_M = c/r_M$) or quark deceleration by the string tension. In every case, half-interval overlap survives while full-interval overlap fails by a factor of three, and $K^*(892)$ naturally needs about three bounces to build up its $633\text{ MeV}$ decay threshold.}
+
+% ============================================================================
+\section{Remaining Open Items, Falsifiable Tests, and Explicit Non-Claims}
+% ============================================================================
+To keep the corpus strictly falsifiable and free of overclaiming, the following open items remain explicitly unresolved as of 23 December 2026:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{First-principles derivation of $\mathcal{P}_{\mathrm{chan}}$ and $g_{\rho\pi\pi}$:} Deriving the reduced strong matrix element $\mathcal{M}_{\mathrm{floor}}^2 \approx 2.6$--$3.0$, the electromagnetic Poynting-flux probability $\mathcal{P}_{\mathrm{EM}} \propto \alpha$, and the weak-sector probability $\mathcal{P}_{\mathrm{weak}} \propto (G_F\Delta^2)^2$ directly from the Requirement~\#1 stress-energy profiles remains open.
+  \item \textbf{Boundary-condition proof for half- vs.\ full-interval normalization:} A rigorous Mirron-floor boundary-condition proof is needed to settle whether the stopped-rebound state is norm-preserving on $[0, r_M/2]$ ($f_{\mathrm{scrape}} = 0.7205$) or shares norm over $[0, r_M]$ ($0.1801$), and to test whether the covering-map reduction $7 \equiv 1 \pmod 2 \implies \sin(2\pi z/r_M)$ is exact.
+  \item \textbf{Counter-balance factor of $3$ in Requirement~\#4:} Eliminating the inherited factor of $3$ inside $\zeta_{\mathrm{couple}}$ remains open.
+  \item \textbf{2D transverse width drift across heavy flavours:} Once $\mathcal{P}_{\mathrm{chan}}$ and phase space are factored out across $\rho(770)$, $K^*(892)$, $\phi(1020)$, $D^\pm$, $J/\psi$, and $\Upsilon(1S)$, the residual geometric efficiency must trace the $T_{2\mathrm{D}}(w)^2$ downward slope ($\sim 12\%$ drop from $w = 0.50\text{ fm}$ to $0.35\text{ fm}$) or reveal flavour-dependent Lorentz factors ($\gamma_i \in [1.00, 1.25]$).
+  \item \textbf{Deferred Hopf-tower linking rule:} Deriving whether residual-$L$ seam crossings force $Q_{\mathrm{Hopf}} \neq 0$ (minimal charge $1/3$) remains deferred.
+  \item \textbf{Legacy codebase constant sync:} Older September 2026 notes and code snippets still reference the retired working prints $313.1\text{ MeV}$ ($M_n/3$ rounded) and $10.74$ rather than the locked clock-derived floor $\Delta = m_{\pi^\pm}\cdot 7/\pi \approx 310.986\text{ MeV}$; updating those code constants is queued as a separate codebase sync.
+\end{enumerate}
+
+\textbf{Explicit non-claims.} This corpus update does \emph{not} constitute a first-principles derivation of the Yang--Mills mass gap, does \emph{not} claim that the $\mathrm{SU}(3)$ vector-meson width ratios originate from the Mirron floor rather than standard kinematics, and does \emph{not} promote any non-locking calculation in Sections~3--5 to an author lock.
+
+\pl{Six concrete physics and housekeeping tasks remain open, led by deriving the per-bounce channel probability from the local field shapes, proving the half-interval boundary condition, testing the predicted $12\%$ geometric drop in narrower heavy-quark flux tubes, and updating a few older $313.1\text{ MeV}$ code constants. None of the exploratory calculations here are locked rules, and this paper explicitly does not claim to derive the Yang--Mills mass gap.}
+
+% ============================================================================
+\section*{References}
+% ============================================================================
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.2em,itemsep=2pt]
+  \item W.\ Brown (Wylde), \emph{The Superblock Universe: Locked Geometry, Mirron Fabric, and a Falsification Protocol} (v6), Zenodo, 11 November 2026, \url{https://doi.org/10.5281/zenodo.24148446}.
+  \item W.\ Brown (Wylde), \emph{The Dark-Energy Question in Superblock Cosmology: Supply, Horizon-Bound Drain, and the Felt Ledger} (review draft), Zenodo, 18 November 2026, \url{https://doi.org/10.5281/zenodo.24353939}.
+  \item W.\ Brown (Wylde), \emph{Pressure Inversion, the Photonic Wave and the Fractal Tree of Superblocks: Superblock Cosmology in strict 4D (rulings of 2 December 2026)} (v2), Zenodo, 2 December 2026, \url{https://doi.org/10.5281/zenodo.24766246}.
+  \item W.\ Brown (Wylde), \emph{Colour Confinement in Superblock Cosmology: An Analytical Evaluation} (v4), Zenodo, 14 December 2026, \url{https://doi.org/10.5281/zenodo.25207439}.
+  \item W.\ Brown (Wylde), \emph{Particle Decay, Free-Quark Dissipation and the Full-Spectrum Channel Independence of the $\Phi_7$ Scrape} (strict 4D, v1), Zenodo, 18 December 2026, \url{https://doi.org/10.5281/zenodo.25403104}.
+  \item W.\ Brown (Wylde), \emph{Six-Domain Black Hole Accretion, LISA Millihertz Mergers, and the Cosmic-Dawn 21 cm Trough} (strict 4D, v1), Zenodo, 19 December 2026, \url{https://doi.org/10.5281/zenodo.25417017}.
+  \item Superblock Cosmology Zenodo Community: \url{https://zenodo.org/communities/tau-superblock/}.
+  \item W.\ H.\ Alves da Silva, \emph{Can one geometric structure connect electromagnetism, mass and gravity?}, Zenodo, 19 December 2026, \url{https://doi.org/10.5281/zenodo.25427265}.
+  \item R.\ Yanagihara, T.\ Iritani, M.\ Kitazawa, M.\ Asakawa, and T.\ Hatsuda, ``Distribution of Stress Tensor around Static Quark--Anti-Quark from Yang--Mills Gradient Flow,'' \emph{Phys.\ Lett.\ B} \textbf{789}, 210--214 (2019), \texttt{arXiv:1803.05656}.
+  \item R.\ Yanagihara and M.\ Kitazawa, ``A study of storehouse of the QCD string tension with the energy-momentum tensor,'' \emph{PTEP} \textbf{2019}, 093B02 (2019), \texttt{arXiv:1905.10056}.
+  \item J.\ Bulava, B.\ H\"orz, F.\ Knechtli, V.\ Koch, G.\ Moir, C.\ Morningstar, and M.\ Peardon, ``String breaking by light and strange quarks in QCD,'' \emph{Phys.\ Lett.\ B} \textbf{793}, 493--498 (2019), \texttt{arXiv:1902.04006}.
+  \item G.\ S.\ Bali, H.\ Neff, T.\ D\"ussel, T.\ Lippert, and K.\ Schilling (SESAM Collaboration), ``Observation of string breaking in QCD,'' \emph{Phys.\ Rev.\ D} \textbf{71}, 114513 (2005), \texttt{arXiv:hep-lat/0505012}.
+  \item Particle Data Group (PDG), \emph{Review of Particle Physics} (2026 edition, live API \texttt{pdgapi.lbl.gov}).
+\end{enumerate}
+
+\end{document}
