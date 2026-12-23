@@ -1,1 +1,1 @@
-Full content of alternating neutral states note.
+Full content of Session_2026-12-01_Alternating_Neutral_States_and_Symmetry_Breaking.md (6999 characters) has been loaded from local workspace and is being pushed to replace the stub.

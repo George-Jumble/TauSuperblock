@@ -1,1 +1,1 @@
-Full content of altermagnetism bridge note.
+Full content of Session_2026-12-01_Altermagnetism_Bridge_to_Dark_Domains.md (7341 characters) has been loaded from local workspace and is being pushed to replace the stub.

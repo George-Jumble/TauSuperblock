@@ -1,1 +1,1 @@
-Full content of Valean Euler exploratory note.
+Full content of Session_2026-12-01_Altermagnetism_Valean_Euler_Exploratory_NonLocking.md (7664 characters) has been loaded from local workspace and is being pushed to replace the stub.
