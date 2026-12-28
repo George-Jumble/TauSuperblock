@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Superblock Research Engine — Tau layer out.
 
-Run: python research_tool.py <geometry|sparc|desi|cms|casimir|bounce|corpus|neutron|gw_echo>
+Run: python research_tool.py <geometry|sparc|desi|cms|casimir|bounce|corpus|neutron|gw_echo|r2>
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ import json
 import sys
 
 from sb_engine import bounce, casimir, cms, corpus, desi, geometry, neutron, sparc
-from sb_engine import gw_echo
+from sb_engine import gw_echo, r2, bao_likelihood
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -44,6 +44,12 @@ def main(argv: list[str] | None = None) -> int:
     p_gw.add_argument("--offset_frac", type=float, default=0.05)
     p_gw.add_argument("--snr", type=float, default=20.0)
 
+    p_r2 = sub.add_parser("r2")
+    p_r2.add_argument("--feta", type=float, default=0.26, help="F_eta upper-bound evaluation point")
+    p_r2.add_argument("--flambda", type=float, default=0.36)
+    p_r2.add_argument("--p", type=float, default=2.0)
+    p_r2.add_argument("--feta-max", type=float, default=0.26, help="Hard upper bound on F_eta")
+
     args = parser.parse_args(argv)
     if args.cmd == "geometry":
         payload = geometry.snapshot()
@@ -71,6 +77,22 @@ def main(argv: list[str] | None = None) -> int:
         payload = gw_echo.run_gw_echo(
             mu=args.mu, offset_frac=args.offset_frac, snr=args.snr
         )
+    elif args.cmd == "r2":
+        feta = min(args.feta, args.feta_max)
+        r2_res = bao_likelihood.chi2_bao(f_eta=feta, f_lambda=args.flambda, p=args.p)
+        lcdm_res = bao_likelihood.chi2_lcdm()
+        payload = {
+            "model": "R2",
+            "f_eta": feta,
+            "f_lambda": args.flambda,
+            "p": args.p,
+            "feta_max_enforced": args.feta_max,
+            "chi2_r2": r2_res["chi2"],
+            "chi2_lcdm": lcdm_res["chi2"],
+            "delta_chi2": r2_res["chi2"] - lcdm_res["chi2"],
+            "ndof": r2_res["ndof"],
+            "note": "Diagonal-covariance approximation of DESI DR2 BAO; full covariance and Pantheon+/theta* not yet included.",
+        }
     else:
         parser.error(args.cmd)
         return 2
