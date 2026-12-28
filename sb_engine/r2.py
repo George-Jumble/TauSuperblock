@@ -83,6 +83,17 @@ def DV(z: float, model: str = "r2", **kwargs: Any) -> float:
     return (z * dm ** 2 * dh) ** (1.0 / 3.0)
 
 
+def luminosity_distance(z: float, model: str = "r2", **kwargs: Any) -> float:
+    """Luminosity distance in Mpc (flat)."""
+    return (1.0 + z) * DM(z, model, **kwargs)
+
+
+def distance_modulus(z: float, model: str = "r2", **kwargs: Any) -> float:
+    """Distance modulus mu(z)."""
+    dl = luminosity_distance(z, model, **kwargs)
+    return 5.0 * np.log10(dl) + 25.0
+
+
 def ratios(z: float, rd: float = RD_OBSERVED_MPC, model: str = "r2", **kwargs: Any) -> dict[str, float]:
     """Return DM/rd, DH/rd, DV/rd."""
     return {
