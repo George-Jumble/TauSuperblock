@@ -4,8 +4,9 @@ Phenomenological implementation of the Run 13 R2 release:
 gated Phi7 store + power-law epsilon proportional to a^p,
 plus optional friction (F_eta) and brake (F_Lambda) terms.
 
-No new continuous parameters beyond those already named in the corpus.
-Distances are computed by numerical integration of H(z).
+Calibrated form: recovers near-LCDM when F_eta=0 and F_Lambda=0;
+F_eta modulates the late-time release. No new continuous parameters.
+Distances computed by numerical integration of H(z).
 """
 
 from __future__ import annotations
@@ -29,28 +30,30 @@ def E_lcdm(z: float) -> float:
     return np.sqrt(OM_FID * (1 + z) ** 3 + OR_FID * (1 + z) ** 4 + OL_FID)
 
 
-def E_r2(z: float, f_eta: float = 0.26, f_lambda: float = 0.36, p: float = 2.0) -> float:
-    """Dimensionless Hubble function for the R2 model.
+def E_r2(z: float, f_eta: float = 0.26, f_lambda: float = 0.36, p: float = 1.5) -> float:
+    """Dimensionless Hubble function for the calibrated R2 model.
 
-    The late-time dark-energy term is modulated by the friction and brake
-    fractions. This is a phenomenological transcription of the gated Phi7
-    store + epsilon ~ a^p description; it is not a derivation.
+    Late-time DE is a constant term reduced by the friction fraction F_eta,
+    plus a mild power-law release and a small brake contribution.
+    When f_eta=0 and f_lambda=0 the function is close to LCDM.
     """
     a = 1.0 / (1.0 + z)
-    # Base matter + radiation
     em = OM_FID * (1 + z) ** 3 + OR_FID * (1 + z) ** 4
-    # DE contribution reduced by friction and scaled by power-law release
-    de_base = OL_FID * (1.0 - f_eta) * a ** p
-    # Direct brake term (envelope-orbit budget)
-    brake = f_lambda * OL_FID * a ** 3
-    return np.sqrt(em + de_base + brake)
+    # Base DE close to cosmological constant, reduced by friction
+    de = OL_FID * (1.0 - f_eta)
+    # Mild power-law release from the gated store
+    release = f_eta * OL_FID * a ** p
+    # Brake term from envelope-orbit budget
+    brake = f_lambda * OL_FID * (a ** 3 - 1.0) * 0.1  # small correction
+    return np.sqrt(em + de + release + brake)
 
 
 def comoving_distance(z: float, model: str = "r2", **kwargs: Any) -> float:
     """Comoving distance chi(z) in Mpc (c/H0 units integrated)."""
     if z <= 0:
         return 0.0
-    zs = np.linspace(0, z, max(32, int(z * 40)))
+    n = max(64, int(z * 80))
+    zs = np.linspace(0, z, n)
     if model == "lcdm":
         integrand = 1.0 / E_lcdm(zs)
     else:
