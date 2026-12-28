@@ -11,7 +11,7 @@ import json
 import sys
 
 from sb_engine import bounce, casimir, cms, corpus, desi, geometry, neutron, sparc
-from sb_engine import gw_echo, r2, bao_likelihood
+from sb_engine import gw_echo, r2, bao_likelihood, sn_likelihood
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -47,7 +47,7 @@ def main(argv: list[str] | None = None) -> int:
     p_r2 = sub.add_parser("r2")
     p_r2.add_argument("--feta", type=float, default=0.26, help="F_eta upper-bound evaluation point")
     p_r2.add_argument("--flambda", type=float, default=0.36)
-    p_r2.add_argument("--p", type=float, default=2.0)
+    p_r2.add_argument("--p", type=float, default=1.5)
     p_r2.add_argument("--feta-max", type=float, default=0.26, help="Hard upper bound on F_eta")
 
     args = parser.parse_args(argv)
@@ -79,19 +79,26 @@ def main(argv: list[str] | None = None) -> int:
         )
     elif args.cmd == "r2":
         feta = min(args.feta, args.feta_max)
-        r2_res = bao_likelihood.chi2_bao(f_eta=feta, f_lambda=args.flambda, p=args.p)
-        lcdm_res = bao_likelihood.chi2_lcdm()
+        bao_r2 = bao_likelihood.chi2_bao(f_eta=feta, f_lambda=args.flambda, p=args.p)
+        bao_lcdm = bao_likelihood.chi2_lcdm()
+        sn_r2 = sn_likelihood.chi2_sn(f_eta=feta, f_lambda=args.flambda, p=args.p)
+        sn_lcdm = sn_likelihood.chi2_sn_lcdm()
+        total_r2 = bao_r2["chi2"] + sn_r2["chi2"]
+        total_lcdm = bao_lcdm["chi2"] + sn_lcdm["chi2"]
         payload = {
             "model": "R2",
             "f_eta": feta,
             "f_lambda": args.flambda,
             "p": args.p,
             "feta_max_enforced": args.feta_max,
-            "chi2_r2": r2_res["chi2"],
-            "chi2_lcdm": lcdm_res["chi2"],
-            "delta_chi2": r2_res["chi2"] - lcdm_res["chi2"],
-            "ndof": r2_res["ndof"],
-            "note": "Diagonal-covariance approximation of DESI DR2 BAO; full covariance and Pantheon+/theta* not yet included.",
+            "chi2_bao_r2": bao_r2["chi2"],
+            "chi2_bao_lcdm": bao_lcdm["chi2"],
+            "chi2_sn_r2": sn_r2["chi2"],
+            "chi2_sn_lcdm": sn_lcdm["chi2"],
+            "chi2_total_r2": total_r2,
+            "chi2_total_lcdm": total_lcdm,
+            "delta_chi2_total": total_r2 - total_lcdm,
+            "note": "BAO uses full DESI DR2 covariance; SN uses diagonal approximation of representative Pantheon+ bins. theta* not yet included.",
         }
     else:
         parser.error(args.cmd)
