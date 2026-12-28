@@ -27,7 +27,7 @@ C_KMS = 299792.458  # km/s
 OMB_H2 = 0.0224  # approximate baryon density
 
 # Calibration factor so that LCDM sound horizon ≈ 147 Mpc
-R_CALIBRATION = 1.28
+R_CALIBRATION = 1.34
 
 
 def E_lcdm(z: float) -> float:
