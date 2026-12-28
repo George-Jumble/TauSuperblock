@@ -27,7 +27,7 @@ C_KMS = 299792.458  # km/s
 OMB_H2 = 0.0224  # approximate baryon density
 
 # Calibration factor so that LCDM sound horizon ≈ 147 Mpc
-R_CALIBRATION = 1.12
+R_CALIBRATION = 1.28
 
 
 def E_lcdm(z: float) -> float:
@@ -86,7 +86,7 @@ def distance_modulus(z: float, model: str = "r2", **kwargs: Any) -> float:
     return 5.0 * np.log10(dl) + 25.0
 
 
-def sound_horizon(z_drag: float = 1059.0, model: str = "r2", **kwargs: Any) -> float:
+def sound_horizon(z_drag: float = 1050.0, model: str = "r2", **kwargs: Any) -> float:
     """Comoving sound horizon at drag epoch (Mpc).
 
     Integrates c_s / H from z_drag to a practical upper limit.
