@@ -1,6 +1,6 @@
 """Superblock / Mirron engines. Tau layer is not imported."""
 
-from . import bounce, casimir, cms, constants, corpus, desi, geometry, neutron, sparc, gw_echo, r2, bao_likelihood
+from . import bounce, casimir, cms, constants, corpus, desi, geometry, neutron, sparc, gw_echo, r2, bao_likelihood, sn_likelihood
 
 __all__ = [
     "bounce",
@@ -15,4 +15,5 @@ __all__ = [
     "gw_echo",
     "r2",
     "bao_likelihood",
+    "sn_likelihood",
 ]
