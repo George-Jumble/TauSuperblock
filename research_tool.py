@@ -11,7 +11,7 @@ import json
 import sys
 
 from sb_engine import bounce, casimir, cms, corpus, desi, geometry, neutron, sparc
-from sb_engine import gw_echo, r2, bao_likelihood, sn_likelihood
+from sb_engine import gw_echo, r2, bao_likelihood, sn_likelihood, theta_star
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -83,8 +83,10 @@ def main(argv: list[str] | None = None) -> int:
         bao_lcdm = bao_likelihood.chi2_lcdm()
         sn_r2 = sn_likelihood.chi2_sn(f_eta=feta, f_lambda=args.flambda, p=args.p)
         sn_lcdm = sn_likelihood.chi2_sn_lcdm()
-        total_r2 = bao_r2["chi2"] + sn_r2["chi2"]
-        total_lcdm = bao_lcdm["chi2"] + sn_lcdm["chi2"]
+        th_r2 = theta_star.chi2_theta_star(f_eta=feta, f_lambda=args.flambda, p=args.p)
+        th_lcdm = theta_star.chi2_theta_star_lcdm()
+        total_r2 = bao_r2["chi2"] + sn_r2["chi2"] + th_r2["chi2"]
+        total_lcdm = bao_lcdm["chi2"] + sn_lcdm["chi2"] + th_lcdm["chi2"]
         payload = {
             "model": "R2",
             "f_eta": feta,
@@ -95,10 +97,13 @@ def main(argv: list[str] | None = None) -> int:
             "chi2_bao_lcdm": bao_lcdm["chi2"],
             "chi2_sn_r2": sn_r2["chi2"],
             "chi2_sn_lcdm": sn_lcdm["chi2"],
+            "chi2_theta_r2": th_r2["chi2"],
+            "chi2_theta_lcdm": th_lcdm["chi2"],
+            "predicted_100_theta_star_r2": th_r2["predicted_100_theta_star"],
             "chi2_total_r2": total_r2,
             "chi2_total_lcdm": total_lcdm,
             "delta_chi2_total": total_r2 - total_lcdm,
-            "note": "BAO uses full DESI DR2 covariance; SN uses diagonal approximation of representative Pantheon+ bins. theta* not yet included.",
+            "note": "BAO: full DESI DR2 covariance; SN: diagonal representative Pantheon+ bins; theta*: Planck 2018 Gaussian prior (approximate).",
         }
     else:
         parser.error(args.cmd)
