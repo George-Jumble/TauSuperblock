@@ -2,8 +2,12 @@
 
 from __future__ import annotations
 
+import math
+
 HBAR_C_MEV_FM = 197.3269718
-DELTA_TEP_MEV = 313.1
+# Locked clock-derived mass floor (author ruling, 2026-12-14); replaces retired 313.1 MeV.
+M_PI_CHARGED_MEV = 139.57039
+DELTA_TEP_MEV = M_PI_CHARGED_MEV * (7.0 / math.pi)
 R_M_LOCKED_FM = HBAR_C_MEV_FM / DELTA_TEP_MEV
 R_M_LOCKED_M = R_M_LOCKED_FM * 1e-15
 ELL_P_M = 1.616255e-35

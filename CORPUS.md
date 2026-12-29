@@ -6,9 +6,9 @@ Live engines may only see **IN** entries.
 
 - Six co-located 3+1D domains on an internal supersphere
 - V_orb Scheme A (PDG on m_u; E6 ⊂ E8 axes). Prime = u at rest
-- Mirron / Planck–Kerr 2-surface. r_M = λ_313 ≈ 0.630 fm
+- Mirron / Planck–Kerr 2-surface. r_M = ħc / Δ ≈ 0.6345 fm
 - ell_P is seed, not clock radius
-- TEP floor Δ = ħc / r_M = 313.1 MeV on (domain_i, phase_k) — **protocol step 1**, Compton dual of r_M, not a derived uniqueness theorem
+- TEP floor Δ = ħc / r_M = m_π± · 7/π ≈ 310.986 MeV on (domain_i, phase_k) — clock-derived floor locked 2026-12-14; replaces the retired 313.1 MeV floor
 - 8-phase clockwork Aut(O) ≅ G₂; Φ₈ = Past ⇄ Future inversion
 - n_hier Superblock hierarchical binding (not log7 of a Tau cylinder)
 - CCC bounce + Mirron / Planck–Kerr dynamic refresh
@@ -17,6 +17,7 @@ Live engines may only see **IN** entries.
 - DESI r_d = ΔN_plasma × r_d,obs / γ (no compact S¹_τ)
 - SPARC emergent DM from off-Prime domains
 - Casimir 7-phase impedance **shape** tests (not ΔE)
+- Locked spin-down dark-energy share (author ruling 2026-12-28): F_η = 1 / (1 + R_SB) = 1 / (1 + 5.4015) ≈ 0.156213, with F_Q = 0, the flat Φ₇ lid floor, and the orbital-friction brake Ω_orb = 0.02 in ruling-12 form. Source: Zenodo 10.5281/zenodo.25727686, copied to Personal Files/papers/DESI_DR2_Published_Locked_Feta_and_Corpus_Update--Session_2026-12-28.md
 - Yang–Mills mass gap via Planckian mirrors
 
 ## OUT
@@ -42,7 +43,7 @@ Live engines may only see **IN** entries.
 
 ## CLOSED CONVENTION (not an engine)
 
-- Q3a: MeV is the PDG / lab unit. 0.3131 GeV is the same lock.
+- Q3a: MeV is the PDG / lab unit.
 
 ## OPEN (not engines)
 
@@ -50,3 +51,13 @@ Live engines may only see **IN** entries.
 - Which dimensionless factor f (Slot 2 failed F2: IN alphabet is not a singleton)
 - Which series + Res maps to an energy without taking Δ as input (E6 remains a form, not an engine)
 - See Personal Files/2026-09-26_how_to_close_TEP_OPEN_slots.md and Personal Files/2026-09-26_TEP_slots_execution_Program_L.md
+
+## Key for entries updated 29 December 2026
+
+- Δ: clock-derived mass floor. m_π± = 139.57039 MeV: charged-pion mass. 7/π: half-bounce clock factor.
+- r_M: Mirron radius. ħc: reduced Planck constant times the speed of light.
+- F_η: fraction of present-day dark energy carried by the Prime rotational spin-down channel. R_SB: Ansatz-A ratio of hidden-domain matter to Prime-domain matter.
+- F_Q: fraction assigned to the gradual release channel. Φ₇: the flat floor component that carries the remaining dark energy.
+- Ω_orb: orbital/rotational angular-momentum friction that slows expansion.
+
+In plain language, this ledger now records the mass floor locked on 14 December 2026 and the dark-energy share locked on 28 December 2026.
